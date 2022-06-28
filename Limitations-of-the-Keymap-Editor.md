@@ -8,9 +8,13 @@ Aside from that, this is a work in progress and a solo project so expect some th
 
 ### Rotary Encoders
 
-The editor will not expose widgets to change the `&inc_dec_kp` bindings for encoders, _but_ it will not remove them from the `.keymap` file either so while you have to make those changes manually for now you are able to switch between manual edits and using the editor without undoing your work.
+The editor recently added rudimentary support for editing sensor bindings. It expects that sensors will be defined in appropriate keyboard definition file (`<keyboard>.dts` for boards, `<keyboard>.overlay` for unibody shields, and `<keyboard>.dtsi` for split shields) either locally or in the ZMK core repository. This means that keyboards like _Kyria_ which splits this into a separate file won't correctly discover the available sensors.
 
-Also, there is work in ZMK right now to allow for binding arbitrary behaviors to encoders so hopefully by the time I'm ready to implement them in the editor I can work with the newer version instead.
+For now it also assumes that if a sensor is referenced in the `sensors { ... };` node that it is indeed enabled, ignoring `status = "disabled";` properties.
+
+Also, there is work in ZMK right now to allow for binding arbitrary behaviors to encoders which seems like it might not be far from getting merged into the main branch. I haven't experimented with it and may not be ready to add support as soon as it's available.
+
+Also, I don't have any rotary encoders so my ability to test is limited. If you want to buy me a keyboard I'm listening but I'm also willing to hear issues you're having.
 
 ### Beta ZMK Builds
 
