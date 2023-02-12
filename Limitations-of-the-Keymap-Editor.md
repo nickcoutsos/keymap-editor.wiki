@@ -42,10 +42,6 @@ There are also a few cases where people will move parts of `.keymap` files into 
 
 This editor cannot be used to edit keymaps directly inside a clone/fork of the ZMK repository (e.g., with the directory structure `apps/boards/shields/...`). Instead it is meant to be used with repositories like those created by the [User Config Setup Script](https://zmk.dev/docs/user-setup#user-config-setup-script).
 
-### Keymap selection
-
-It also, for the moment, only supports repositories with single keymaps. If your config repository includes keymaps for multiple keyboards the keyboard editor will only consider the keyboard for the first discovered `.keymap` file and ignore the rest.
-
 ### Keyboard metadata
 
-As long as an appropriate layout definition is present under `config/info.json` you're good to go, but to help onboard new users the editor will try to automatically generate a layout based on the kscan or matrix transformation data defined in the keyboard's devicetree source. If you want to take advantage of this you should know that it will only look for keyboard data in the local repo (under `config/boards/shields/<keyboard>` or `config/boards/<arch>/<keyboard>`) or the core ZMK repo if your keyboard is present there. It will not look at other repositories even if your build configuration links to one for those details.
+As long as an appropriate layout definition is present under `config/<keyboard>.json` (or `config/info.json` is generally fine if you're only working with a single keymap) you're good to go, but to help onboard new users the editor will try to automatically generate a layout based on the kscan or matrix transformation data defined in the keyboard's devicetree source. If you want to take advantage of this you should know that it will only look for keyboard data in the local repo (under `config/boards/shields/<keyboard>` or `config/boards/<arch>/<keyboard>`) or the core ZMK repo if your keyboard is present there. It will not look at other repositories even if your build configuration links to one for those details.
