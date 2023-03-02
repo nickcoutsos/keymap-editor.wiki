@@ -1,3 +1,5 @@
+> 💡 If you're looking for a quick way to visualize layout changes check out the [Keymap Layout Tools Helper App](https://nickcoutsos.github.io/keymap-layout-tools/)
+
 ## Overview: What is the layout?
 
 Keymap Editor is very much a data-driven application. It is meant to facilitate editing of ZMK keymaps, sourced either locally or in other GitHub repositories, in part by making it easier to select the appropriate behaviours and key codes defined in ZMK itself. In addition to this, it relies on data that defines a visual layout for the keymap you wish to edit. From ZMK's perspective there is simply an array of bindings to process--one for each key available. For this to make sense to you, the user, the editor needs to arrange those keys into something more familiar.
