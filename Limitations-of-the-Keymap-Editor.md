@@ -36,6 +36,10 @@ While I would like to better support this in the future, the effort isn't trivia
 There are also a few cases where people will move parts of `.keymap` files into separate `.dtsi` files either for organization or reuse between keyboards. The devicetree parser that reads your keymap files does not currently process `#include` statements, so layers and combos in separate files cannot be edited and macros cannot be bound to keys.
 
 
+### Pre-processor macros
+
+Many keymaps will define macro functions to shorten repetitive code (notably urob's nodefree helpers). This is unsupported by the keymap editor, but if your specific use case is to implement autoshift functionality I have a writeup on [Autoshift using ZMK behaviors](https://github.com/nickcoutsos/keymap-editor/wiki/Autoshift-using-ZMK-behaviors).
+
 ## `zmk-config` Directory structure
 
 ### Expected structure
