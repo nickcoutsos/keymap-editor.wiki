@@ -148,40 +148,4 @@ The end result is the simplifed syntax `&as A`
 
 ## Why won't I parse custom macros?
 
-These custom preprocessor macros can cut down on boilerplate code and syntactic
-sugar but it complicates parsing and serializing significantly. Firstly, to
-reliably parse any such macros it more or less requires introducing a
-preprocessor to expand the macros to the expected devicetree syntax -- and this
-would need to be applied selectively as we want to preserve "standard" macros
-like ZMK's modifier functions.
-
-Worse still is the idea of saving keymap changes and restoring expanded syntax
-to a macro version. It would require either preserving metadata that indicates a
-parsed binding was originally written as a macro (except, what if you want to
-create a new auto shift binding in the app?) or the app would need to understand
-the intent of the macro and infer how and when to work back to it from the way
-ZMK behaviors are being used.
-
-These are some of the problems with the specific concept of autoshift. There is
-no limit to how preprocessor macros _may_ be used and it's unrealistic to think
-software will catch all such cases to handle them correctly.
-
-### But I don't need the app doesn't "work backward" and reproduce the macro syntax?
-
-The very first design goal for the keymap editor was to produce readable keymap
-code. Anything less than that is against the philosophy of the tool. For better
-or for worse, the current state of ZMK means that you are not using firmware to
-update a keymap, you are building new firmware. This is necessarily a software
-development activity and introducing shortcuts like these preprocessor macros
-makes that more complex, not less. Devicetree code is therefore a first-class
-entity in this system and it's representation and intention must be preserved.
-
-In my humble opinion, if you want to use this tool to edit keymaps then you
-don't need preprocessor macros. If you want to use preprocessor macros, then you
-don't need this tool.
-
-I know that many users are loading their keymaps into this editor without ever
-making or saving changes, and while that used to confuse me I understand that
-people like to have graphical representations of their keymaps for reference or
-printing. This, too, was a design goal, but if that's all you need you may be
-better off with another tool like [caksoylar/keymap-drawer](https://github.com/caksoylar/keymap-drawer).
+If you're really interested, I go into much more detail in [Preprocessor Support](https://github.com/nickcoutsos/keymap-editor/wiki/Preprocessor-Support)
