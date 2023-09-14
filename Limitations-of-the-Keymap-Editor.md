@@ -4,17 +4,27 @@ For starters, it should be said that this is a keymap editor and not a general e
 
 Aside from that, this is a work in progress and a solo project so expect some things are missing or perhaps not as flexible as editing raw code would allow.
 
+### Special mention: runtime keymap updates
+
+I would love to support this in the keymap editor, but the simple fact of the matter is that I'm not qualified to design or implement the firmware changes to support it. There is support currently for reading and writing keymap data as devicetree code to a variety of sources, and I hope to use this same interface for runtime updates when the supporting code exists in ZMK.
+
 ## ZMK Features
+
+### Parameterized Macros
+
+This is my current burden. Parameterized macros are deceptively straightforward conceptually, but there are some cases that are more complicated to implement, and omitting them could break things in ways that aren't immediately obvious.
+
+The problem deals with the manner in which parameters are normally supplied to the `&bl`, `&bt`, and `&rgb_ug` behaviors. Each of these behaviors has a number of "commands" that don't require parameters, and one more that accepts an additional value. Limitations in how behaviors are implemented means that they must _always_ expect 2 parameters, and for convenience the "single parameter" commands are actually aliases for a single value plus a placeholder.
+
+To work with parameters it must be possible to reference these values (even the placeholder) individually, so right now I'm working on a way to transparently convert from one form to another as needed and when that is ironed out I can use that to detect which parameter types are expected for a parameterized macro based on the composition of its bindings.
+
+It's difficult, confusing work. I often go in circles trying to think of a way to describe this in terms of metadata so that when new behaviors are added with this same issue I don't have to write new code to handle it.
 
 ### Rotary Encoders
 
-The editor recently added rudimentary support for editing sensor bindings. It expects that sensors will be defined in appropriate keyboard definition file (`<keyboard>.dts` for boards, `<keyboard>.overlay` for unibody shields, and `<keyboard>.dtsi` for split shields) either locally or in the ZMK core repository. This means that keyboards like _Kyria_ which splits this into a separate file won't correctly discover the available sensors.
+The editor has good support for editing sensor bindings, including behaviors for parameterized sensor rotation. There are limits to how far it will go to discover all device configuration in a repository, howerver, so it expects that sensors will be defined in appropriate keyboard definition file (`<keyboard>.dts` for boards, `<keyboard>.overlay` for unibody shields, and `<keyboard>.dtsi` for split shields) either locally or in the ZMK core repository. This means that keyboards like _Kyria_ which splits this into a separate file won't correctly discover the available sensors.
 
 For now it also assumes that if a sensor is referenced in the `sensors { ... };` node that it is indeed enabled, ignoring `status = "disabled";` properties.
-
-Also, there is work in ZMK right now to allow for binding arbitrary behaviors to encoders which seems like it might not be far from getting merged into the main branch. I haven't experimented with it and may not be ready to add support as soon as it's available.
-
-Also, I don't have any rotary encoders so my ability to test is limited. If you want to buy me a keyboard I'm listening but I'm also willing to hear issues you're having.
 
 ### Beta ZMK Builds
 
@@ -22,23 +32,7 @@ ZMK's build system allows you to target [specific versions](https://zmk.dev/docs
 
 ### Pre-processor definitions
 
-A very common practice in ZMK keymaps is to define identifiers to make it easier to reference things like layer indices (e.g. `#define NAV 3` and later in the keymap `&mo NAV`).
-
-At the moment I have very basic support for this by parsing define statements in the `.keymap` file and referencing them when parsing individual bind values, but unfortunately this is currently a one-way transformation. That means when you save changes to your keymap the binds will reference the mapped value and not the identifier.
-
-It gets even more complicated in situations where people may wish to replace multiple values like `#define GAME &mo 4` in their bindings list.
-
-While I would like to better support this in the future, the effort isn't trivial and I'll just have to accept that if you want to build your keymap that way you're already more than comfortable enough with continuing to manually edit it yourself.
-
-
-### Pre-processor includes
-
-There are also a few cases where people will move parts of `.keymap` files into separate `.dtsi` files either for organization or reuse between keyboards. The devicetree parser that reads your keymap files does not currently process `#include` statements, so layers and combos in separate files cannot be edited and macros cannot be bound to keys.
-
-
-### Pre-processor macros
-
-Many keymaps will define macro functions to shorten repetitive code (notably urob's nodefree helpers). This is unsupported by the keymap editor, but if your specific use case is to implement autoshift functionality I have a writeup on [Autoshift using ZMK behaviors](https://github.com/nickcoutsos/keymap-editor/wiki/Autoshift-using-ZMK-behaviors).
+A lot can be said about this, so I said it on its own page [Wiki: Preprocessor-support](https://github.com/nickcoutsos/keymap-editor/wiki/Preprocessor-Support)
 
 ## `zmk-config` Directory structure
 
