@@ -14,6 +14,31 @@ You can replicate an easy-to-use autoshift by composing various ZMK behaviors to
 combine functionality with simplicity. Copy the behaviors from the following
 example keymap into your own and use the `&as` binding in place of `AS()`.
 
+
+You can also see this implemented through the Keymap Editor by opening the app and switching to the _Demo Keyboard_ source or the below screenshots:
+
+<a target="_blank" href="https://github.com/nickcoutsos/keymap-editor/assets/1165066/86850323-7a4e-40c3-8cfa-8ac981d9725b">
+  <img
+    alt="Thumbnail image: Hold-tap autoshift - click to enlarge"
+    src="https://github.com/nickcoutsos/keymap-editor/assets/1165066/50cfbce4-0f96-493d-8831-15dc46fcdc4f"
+  />
+</a>
+
+<a target="_blank" href="https://github.com/nickcoutsos/keymap-editor/assets/1165066/71198687-29db-4ef1-8119-a9ef11e8d97c">
+  <img
+    alt="Thumbnail image: Parameterized macro autoshift - click to enlarge"
+    src="https://github.com/nickcoutsos/keymap-editor/assets/1165066/db3fcf9f-a559-456c-bbb2-ae54979afdad"
+  />
+</a>
+
+<a target="_blank" href="https://github.com/nickcoutsos/keymap-editor/assets/1165066/c840bb2d-3fca-478a-8745-5a8e411fe718">
+  <img
+    alt="Thumbnail image: Parameterized macro autoshift - click to enlarge"
+    src="https://github.com/nickcoutsos/keymap-editor/assets/1165066/fc7c749a-482d-4999-86c2-9568e92c7fb3"
+  />
+</a>
+
+
 <details>
 <summary>A full example keymap</summary>
 
