@@ -8,9 +8,13 @@ Aside from that, this is a work in progress and a solo project so expect some th
 
 I would love to support this in the keymap editor, but the simple fact of the matter is that I'm not qualified to design or implement the firmware changes to support it. There is support currently for reading and writing keymap data as devicetree code to a variety of sources, and I hope to use this same interface for runtime updates when the supporting code exists in ZMK.
 
+Although I support other ways of editing keymap data, the GitHub integration is the least effort way for general ZMK users to actually get firmware built.
+
 ## ZMK Features
 
 ### Parameterized Macros
+
+**Update 2023-09-29: This is basically feature complete now and the below writeup can be ignored except perhaps as an explanation for any unforeseen bugs that crop up.**
 
 This is my current burden. Parameterized macros are deceptively straightforward conceptually, but there are some cases that are more complicated to implement, and omitting them could break things in ways that aren't immediately obvious.
 
@@ -22,13 +26,17 @@ It's difficult, confusing work. I often go in circles trying to think of a way t
 
 ### Rotary Encoders
 
-The editor has good support for editing sensor bindings, including behaviors for parameterized sensor rotation. There are limits to how far it will go to discover all device configuration in a repository, howerver, so it expects that sensors will be defined in appropriate keyboard definition file (`<keyboard>.dts` for boards, `<keyboard>.overlay` for unibody shields, and `<keyboard>.dtsi` for split shields) either locally or in the ZMK core repository. This means that keyboards like _Kyria_ which splits this into a separate file won't correctly discover the available sensors.
+The editor has good support for editing sensor bindings, including behaviors for parameterized sensor rotation. There are limits to how far it will go to discover all device configuration in a repository, however, so it expects that sensors will be defined in appropriate keyboard definition file (`<keyboard>.dts` for boards, `<keyboard>.overlay` for unibody shields, and `<keyboard>.dtsi` for split shields) either locally or in the ZMK core repository. This means that keyboards like _Kyria_ which splits this into a separate file won't correctly discover the available sensors.
 
 For now it also assumes that if a sensor is referenced in the `sensors { ... };` node that it is indeed enabled, ignoring `status = "disabled";` properties.
 
 ### Beta ZMK Builds
 
 ZMK's build system allows you to target [specific versions](https://zmk.dev/docs/features/beta-testing) of the core project including forks and branches for in-progress development. The keymap editor doesn't interfere with this but it also doesn't take it into consideration so it won't recognize behaviors like those relating to mouse movement until they land in the main branch (or possibly even a little later than that due to the manual work of importing behavior definitions).
+
+#### Eventual support
+
+There's some value in this, and I may at some time try to support these features by cataloguing the popular in-progress feature PRs and track the new/modified behaviors and properties in separate structures that can be selectively enabled. In the app a list of feature PRs could be displayed with individual toggles so the user can deliberately enable them with the expectation that the have their build process sorted out.
 
 ### Pre-processor definitions
 
