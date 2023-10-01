@@ -59,10 +59,21 @@ me a line if you feel I've missed something.
 </em></sup>
 
 
-## Support for custom behaviour definitions
+## Behavior editing
 
 Custom behaviors in your keymap (like homerow mods!) can be bound to keys in the
-keymap (and combos, and macros!). At this time these behaviors are read-only,
-but edits can stil be made to the source code directly without problems.
+keymap (and combos, and macros!). Through the app you can create custom behaviors
+based on the schemas available in ZMK main, and override configurations of the base
+behavior definitions.
+
+Keymaps using behaviors only available in feature branches (like the mouse PR) is
+possible, but for the time being you won't be able to use the app to:
+- create new versions of those behaviors
+- reference the behaviors in any bindings
+
+A sort of workaround for now is to create (directly in the keymap code) these behaviors
+referencing the correct `zmk,behavior-...` value. Because the schema isn't known to
+the keymap editor you still won't be able to edit the behaviors in the app or resolve its
+parameters correctly, but you'll still be able to reference them in other bindings.
 
 [Wiki: Defining keyboard layouts]: (https://github.com/nickcoutsos/keymap-editor/wiki/Defining-keyboard-layouts#how-are-layouts-defined)
