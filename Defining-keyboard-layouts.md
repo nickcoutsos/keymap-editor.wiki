@@ -16,7 +16,9 @@ There is currently no layout definition for ZMK-powered keyboard firmware. For t
 
 At the top-level only the `"layouts"` key is required, and in the `"layouts"` object only one child object is required; the editor will default to choosing the first key, regardless of name.
 
-Aside from this the important part is the [Key Dictionary Format](https://docs.qmk.fm/#/reference_info_json?id=key-dictionary-format). Keymap Editor will look at all of the values defined in that list except for `"matrix"` and will instead look for `"row"` and `"col"` values. These don't correlate to GPIO pins like the keyboard matrix, but instead define a roughly ortholinear layout of the keys. Regardless of whether your keyboard is row-staggered or column-staggered, this kind of layout makes textual representations easier.
+Aside from this the important part is the [Key Dictionary Format](https://docs.qmk.fm/#/reference_info_json?id=key-dictionary-format). Keymap Editor will look at all of the values defined in that list except for `"matrix"` and will instead look for `"row"` and `"col"` values.
+
+**🚨These don't correlate to GPIO pins like the keyboard matrix🚨**, but instead define a roughly ortholinear layout of the keys. Regardless of whether your keyboard is row-staggered or column-staggered, this kind of layout makes textual representations easier.
 
 ### Example
 
