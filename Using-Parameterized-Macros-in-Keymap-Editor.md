@@ -20,10 +20,12 @@ By turning this into a parameterized macro, the same behavior can be used for an
 ## Creating the macro
 
 In _Keymap Editor_ load your keymap and go to the _Macros_ tab. Add a new macro called `&rgblayer`.
+
 ![Screenshot from the Keymap Editor's new macro dialog](https://github.com/nickcoutsos/keymap-editor/assets/1165066/06bdc904-a09f-42a4-b7a2-8218a4cfb5c3)
 
 
 From here you can start adding control and key bindings to recreate the original macro:
+
 ![Screenshot from the Keymap Editor's macro binding editor showing a sequence of bindings similar to the "Layer + Underglow Color macro" example](https://github.com/nickcoutsos/keymap-editor/assets/1165066/ca4ce92b-5f5e-46f3-9d57-ab4af7e47e51)
 
 
@@ -43,7 +45,6 @@ Now you can add the rest:
 - `&macro_param_1to1` before the second `&mo` binding
 
 ![Screen Shot of the completed macro binding sequence with parameters](https://github.com/nickcoutsos/keymap-editor/assets/1165066/b3ede359-2ee7-4036-921d-9036a905b8d4)
-
 
 ### Behind the scenes
 If you've loaded a keymap using the _Clipboard_ integration, you can click the _Keymap_ button and view macro source generated as something like the following:
@@ -75,6 +76,7 @@ There are a few things to note:
 ## Using the macro
 
 Anywhere you might like to momentarily activate a layer you can change that binding's `&mo` behavior to `&rgblayer`. In the binding editor you'll see something like the following:
+
 ![Screen Shot of the binding editor dialog with the "&rgblayer" macro behavior selected. The "layer" and "RGB Underglow Color HSB" parameter types are displayed](https://github.com/nickcoutsos/keymap-editor/assets/1165066/5414130d-2708-4d36-b765-d41ecf9ac9c2)
 
 
