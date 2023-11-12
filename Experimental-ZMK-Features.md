@@ -17,3 +17,9 @@ There are a few forks that include this and I'm hoping that the main difference 
 - `zmk,behavior-mouse-move`
 - `zmk,behavior-mouse-keys`
 - `zmk,behavior-mouse-scroll`
+
+### Send String
+
+For ZMK branches that include [PR #1893](https://github.com/zmkfirmware/zmk/pull/1893) this enables `zmk,behavior-send-string` in the app. 
+
+Note that the `charmap` property is not natively supported. I think this would be the first case where a user-created behavior would want to reference a non-behavior "device", and honestly you'd probably have an easier time constructing that character map in devicetree ahead of time, so if you do have an alternate this is a raw field where you can add its reference.
