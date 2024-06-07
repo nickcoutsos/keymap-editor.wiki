@@ -18,6 +18,11 @@ There are a few forks that include this and I'm hoping that the main difference 
 - `zmk,behavior-mouse-keys`
 - `zmk,behavior-mouse-scroll`
 
+ZMK main is working on fleshing out pointer support but the API differs slightly. I've updated this experimental feature to support both, which results in both `&mwh` and `&msc` behaviors and duplicate `MOVE_*` direction codes. It's not ideal but I really just want to leave this alone until there's one canonical way to do mouse emulation.
+
+> [!NOTE]  
+> Because of the way the parameters are rendered in the UI's value picker currently, both sets of directional codes show as "Mouse scroll [direction]". The second set map to the `MOVE_*` codes used by [ZMK PR#2027](https://github.com/zmkfirmware/zmk/pull/2027).
+
 ### Send String
 
 For ZMK branches that include [PR #1893](https://github.com/zmkfirmware/zmk/pull/1893) this enables `zmk,behavior-send-string` in the app. 
